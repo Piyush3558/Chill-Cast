@@ -1,119 +1,66 @@
-📍 Weather Forecast App
+# Chill-Cast (Android Weather App)
 
-A simple and responsive weather forecasting web application that shows real-time weather data using a weather API.
+Chill-Cast is a simple Android weather app built with Kotlin. It fetches current weather data from OpenWeatherMap and displays temperature, humidity, wind speed, and condition visuals for a selected city.
 
-🌤️ Users can search for any city and view current temperature, humidity, weather conditions, and more — all displayed in a clean UI.
+## Features
 
-📌 Features
+- Search weather by city name
+- View current temperature in °C
+- See humidity and wind speed
+- Weather condition icon mapping based on API response
+- Basic loading and error states
 
-✅ Search weather by city name
-✅ Displays current weather information
-✅ Shows temperature, wind speed, humidity, and conditions
-✅ User-friendly, responsive UI
-✔️ Built with modern web technologies
+## Tech Stack
 
-🧠 Tech Stack
-Part	Technology
-Frontend	HTML, CSS, JavaScript
-API	OpenWeatherMap API (or similar)
-Optional	Axios / Fetch for API calls
-Installation
+- Kotlin
+- Android SDK (minSdk 26, targetSdk 35)
+- AndroidX + Material Components
+- OpenWeatherMap Current Weather API
 
-Clone the project
+## Project Structure
 
-git clone https://github.com/Piyush3558/WeatherForcast-master.git
+```text
+Chill-Cast/
+├── app/
+│   ├── src/main/java/com/example/weatherforcast/MainActivity.kt
+│   ├── src/main/res/layout/activity_main.xml
+│   └── src/main/AndroidManifest.xml
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
+```
 
+## Setup
 
-Navigate inside
+1. Clone the repository:
 
-cd WeatherForcast-master
+   ```bash
+   git clone https://github.com/Piyush3558/Chill-Cast.git
+   cd Chill-Cast
+   ```
 
+2. Open the project in Android Studio.
 
-Open index.html in browser
-Just double-click or use Live Server in VS Code.
+3. Configure your OpenWeatherMap API key in:
 
-🔧 How It Works
+   `app/src/main/java/com/example/weatherforcast/MainActivity.kt`
 
-App takes input city name from the user.
+   Update the `api` value in `MainActivity`.
 
-Sends request to a Weather API (such as OpenWeatherMap).
+4. Run the app on an emulator or Android device.
 
-Receives weather data JSON.
+## Permissions
 
-Displays:
+The app uses:
 
-Temperature
+- `INTERNET`
+- `ACCESS_WIFI_STATE`
 
-Weather DESCRIPTION
+## Notes
 
-Humidity
+- The app starts with `Jaipur` as the default city.
+- If an API/network error occurs, a “Something Went Wrong” message is shown.
 
-Wind Speed
+## Contributing
 
-Weather icon/condition
-
-(This is a typical workflow for weather apps)
-
-🛠 API Setup
-
-Go to https://openweathermap.org/
-
-Create a free account
-
-Get your API key
-
-Put it in your JS file:
-
-const API_KEY = "YOUR_API_KEY";
-
-🧩 Features You Can Add
-
-✔ Weekly forecast
-✔ Use icons for weather conditions
-✔ Add geolocation detection
-✔ Toggle °C / °F
-✔ Local storage for recent searches
-✔ Modern UI frameworks (React / Vue)
-
-🧪 Usage
-
-Open the app in a browser
-
-Enter a city name
-
-Click Search
-
-View weather results
-
-📂 Folder Structure
-WeatherForcast-master/
-├── index.html
-├── style.css
-├── script.js
-├── assets/
-├── README.md
-└── .gitignore
-
-👨‍💻 Contributing
-
-Contributions are welcome!
-If you want to help improve this app:
-
-Fork the repo
-
-Create a new branch (git checkout -b my-feature)
-
-Commit your changes
-
-Push (git push origin my-feature)
-
-Create a Pull Request
-
-📝 License
-
-This project is open-source and available under the MIT License.
-
-✨ Thank You
-
-Thanks for checking out this project!
-Feel free to ⭐ the repo or contribute 🚀
+Contributions are welcome. Fork the repository, create a feature branch, and open a pull request.
