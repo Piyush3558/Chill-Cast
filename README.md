@@ -1,19 +1,29 @@
 # Chill-Cast
 
-Welcome to the Chill-Cast repository!
-
 ## Overview
-This repository was originally named WeatherForcast-master, but has now been updated to Chill-Cast.
+Chill-Cast is a user-friendly application to provide weather forecasts and data analytics for various locations across the globe.
 
 ## Features
-- Live weather updates
-- User-friendly interface
+- Real-time weather data.
+- Historical weather analytics.
+- User-friendly interface.
+- Extensive database of locations.
 
 ## Installation
-Clone this repository and start using it with your preferred setup. 
+1. Clone the repository:  
+   `git clone https://github.com/Piyush3558/Chill-Cast`
 
-## Contributing
-Contributions are welcome! Please check the issues tab for current tasks. 
+2. Navigate into the project directory:  
+   `cd Chill-Cast`
+
+3. Install required dependencies:  
+   `npm install`
+
+4. Start the server:  
+   `npm start`
+
+## Usage
+Once the server is running, navigate to `http://localhost:3000` in your web browser to access Chill-Cast. Enjoy the most accurate and real-time weather information at your fingertips!
 
 ## License
-MIT License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
