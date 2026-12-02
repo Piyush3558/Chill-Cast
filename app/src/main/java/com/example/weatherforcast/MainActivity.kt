@@ -81,7 +81,7 @@ class MainActivity : AppCompatActivity() {
                 val weather = jsonObject.getJSONArray("weather").getJSONObject(0)
                 val temp = main.getString("temp") + "° C"
                 val humidity = main.getString("humidity") + "%"
-                val windSpeed = wind.getString("speed") + "Km/hr"
+                val windSpeed = wind.getString("speed") + " m/s"
                 val mainMain = weather.getString("main")
                 val icon = weather.getString("icon")
 
