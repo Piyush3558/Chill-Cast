@@ -2,7 +2,7 @@
 
 # 🌤️ Chill-Cast
 
-### Your go-to real-time weather forecasting app
+### Current weather for Android
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Piyush3558/Chill-Cast?style=social)](https://github.com/Piyush3558/Chill-Cast/stargazers)
@@ -21,122 +21,51 @@
 
 ## 📖 Overview
 
-**Chill-Cast** is a sleek and modern weather forecasting web application that provides **real-time weather updates** and **historical analytics** for any location across the globe. Designed with simplicity and elegance in mind, it gives you everything you need to stay weather-ready — at a glance.
-
----
+**Chill-Cast** is a Kotlin Android app for checking current weather by city. It calls the OpenWeatherMap Current Weather API and shows the results in a native Android screen.
 
 ## ✨ Features
 
-<table>
-  <tr>
-    <td>🌡️ <b>Real-time Weather</b></td>
-    <td>Instant live weather updates for any city worldwide</td>
-  </tr>
-  <tr>
-    <td>📊 <b>Historical Analytics</b></td>
-    <td>Explore and analyze past weather trends</td>
-  </tr>
-  <tr>
-    <td>🗺️ <b>Global Coverage</b></td>
-    <td>Extensive database covering locations worldwide</td>
-  </tr>
-  <tr>
-    <td>💨 <b>Wind & Humidity</b></td>
-    <td>Detailed wind speed, humidity & condition data</td>
-  </tr>
-  <tr>
-    <td>📱 <b>Responsive Design</b></td>
-    <td>Works seamlessly on desktop and mobile</td>
-  </tr>
-  <tr>
-    <td>🎨 <b>Clean UI/UX</b></td>
-    <td>Minimal and intuitive interface for all users</td>
-  </tr>
-</table>
-
----
+- Search for current weather by city name.
+- See temperature in Celsius, humidity, wind speed, and weather conditions.
+- Use the app on an Android device or emulator running Android 8.0 (API 26) or later.
 
 ## 🛠️ Tech Stack
 
-<div align="center">
-
 | Layer | Technology |
-|:---:|:---:|
-| 🖥️ **Frontend** | HTML, CSS, JavaScript |
-| ☁️ **API** | OpenWeatherMap API |
-| ⚙️ **Runtime** | Node.js |
-| 🔗 **HTTP Client** | Fetch / Axios |
-
-</div>
-
----
+| --- | --- |
+| App | Kotlin and Android Views |
+| Build | Android Gradle Plugin and the Gradle wrapper |
+| Weather data | OpenWeatherMap Current Weather API |
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Node.js installed on your machine
-- A free API key from [OpenWeatherMap](https://openweathermap.org/)
+1. Clone the repository and open the project folder in Android Studio.
 
-### Installation
+   ```bash
+   git clone https://github.com/Piyush3558/Chill-Cast.git
+   cd Chill-Cast
+   ```
 
-**1. Clone the repository**
-```bash
-git clone https://github.com/Piyush3558/Chill-Cast.git
-```
+2. Install Android SDK Platform 35 in SDK Manager if Android Studio prompts for it, then sync Gradle.
+3. For live weather requests in your local build, set the `api` value in [`MainActivity.kt`](app/src/main/java/com/example/weatherforcast/MainActivity.kt) to your own [OpenWeatherMap API key](https://openweathermap.org/api). Keep that local edit out of commits.
+4. Select the `app` run configuration and run it on an emulator or device with internet access.
 
-**2. Navigate into the project directory**
-```bash
-cd Chill-Cast
-```
-
-**3. Install dependencies**
-```bash
-npm install
-```
-
-**4. Add your API Key**
-
-Open your JS file and add:
-```js
-const API_KEY = "YOUR_API_KEY_HERE";
-```
-
-**5. Start the server**
-```bash
-npm start
-```
-
-**6. Open in browser**
-```
-http://localhost:3000
-```
-
----
-
-## 🧪 How It Works
-
-```
-User enters city name
-        ↓
-App sends request to Weather API
-        ↓
-Receives JSON weather data
-        ↓
-Displays: 🌡️ Temperature | 💧 Humidity | 💨 Wind Speed | 🌤️ Conditions
-```
-
----
+To build a debug APK from the project root, run `./gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. The APK is written to `app/build/outputs/apk/debug/`.
 
 ## 📂 Folder Structure
 
-```
+```text
 Chill-Cast/
-├── 📄 index.html       → Main HTML structure
-├── 🎨 style.css        → Styling & responsive design
-├── ⚙️  script.js        → App logic & API calls
-├── 🖼️  assets/          → Icons & images
-├── 📝 README.md        → Project documentation
-└── 🔒 .gitignore       → Ignored files
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/weatherforcast/MainActivity.kt
+│       └── res/
+├── gradle/
+├── gradlew
+├── gradlew.bat
+└── settings.gradle.kts
 ```
 
 ---
