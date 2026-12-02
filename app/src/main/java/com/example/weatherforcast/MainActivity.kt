@@ -15,10 +15,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.json.JSONObject
 import java.net.URL
+import java.net.URLEncoder
 
 class MainActivity : AppCompatActivity() {
 
-    var city : String = "Jaipur"
     var api : String  = "22686a9cf2627b747a0f6495fe2c971b"
 
 
@@ -32,17 +32,23 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        weatherTask().execute()
-        findViewById<Button>(R.id.btnChangeCity).setOnClickListener(){
-            city = findViewById<EditText>(R.id.editTextCity).text.toString()
-            weatherTask().execute()
-
+        weatherTask("Jaipur").execute()
+        findViewById<Button>(R.id.btnChangeCity).setOnClickListener {
+            val input = findViewById<EditText>(R.id.editTextCity)
+            val requestedCity = input.text.toString().trim()
+            if (requestedCity.isEmpty()) {
+                input.error = "Enter a city name"
+                return@setOnClickListener
+            }
+            weatherTask(requestedCity).execute()
         }
     }
 
-    inner class weatherTask() : AsyncTask<String , Void , String>(){
+    inner class weatherTask(private val requestedCity: String) : AsyncTask<String, Void, String>() {
         override fun onPreExecute() {
             super.onPreExecute()
+            findViewById<Button>(R.id.btnChangeCity).isEnabled = false
+            findViewById<TextView>(R.id.errorText).visibility = View.GONE
             findViewById<RelativeLayout>(R.id.holder).visibility = View.GONE
             findViewById<ProgressBar>(R.id.progressBar).visibility = View.VISIBLE
 
@@ -52,7 +58,8 @@ class MainActivity : AppCompatActivity() {
             var response : String?
 
             try {
-                response = URL("https://api.openweathermap.org/data/2.5/weather?q=$city&units=metric&appid=$api")
+                val query = URLEncoder.encode(requestedCity, Charsets.UTF_8.name())
+                response = URL("https://api.openweathermap.org/data/2.5/weather?q=$query&units=metric&appid=$api")
                     .readText(Charsets.UTF_8)
             }
 
@@ -78,7 +85,7 @@ class MainActivity : AppCompatActivity() {
                 val mainMain = weather.getString("main")
                 val icon = weather.getString("icon")
 
-                findViewById<TextView>(R.id.city).text = city
+                findViewById<TextView>(R.id.city).text = requestedCity
                 findViewById<TextView>(R.id.temperature).text = temp
                 findViewById<TextView>(R.id.humidity).text = humidity
                 findViewById<TextView>(R.id.wind).text = windSpeed
@@ -117,6 +124,8 @@ class MainActivity : AppCompatActivity() {
                 findViewById<ProgressBar>(R.id.progressBar).visibility = View.GONE
                 findViewById<TextView>(R.id.errorText).visibility = View.VISIBLE
                 findViewById<RelativeLayout>(R.id.holder).visibility = View.GONE
+            } finally {
+                findViewById<Button>(R.id.btnChangeCity).isEnabled = true
             }
         }
 
